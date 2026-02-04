@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+<meta charset="UTF-8">
+<title>Valentinovo 🐻❤️</title>
+<style>
+    body {
+        background: linear-gradient(#ffafbd, #ffc3a0);
+        font-family: Arial, sans-serif;
+        text-align: center;
+        padding-top: 30px;
+        overflow: hidden;
+    }
+
+    h1 {
+        color: white;
+    }
+
+    img {
+        width: 250px;
+        border-radius: 20px;
+        box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+        transition: transform 0.3s ease;
+    }
+
+    #message {
+        font-size: 22px;
+        color: white;
+        margin: 20px;
+    }
+
+    button {
+        padding: 12px 25px;
+        font-size: 18px;
+        border-radius: 20px;
+        border: none;
+        cursor: pointer;
+        margin: 10px;
+    }
+
+    #yes {
+        background: #ff4d6d;
+        color: white;
+    }
+
+    #no {
+        background: white;
+        color: #ff4d6d;
+        position: absolute;
+    }
+</style>
+</head>
+<body>
+
+<h1>Hoćeš biti moje Valentinovo? 💘</h1>
+
+<img id="bear" src="https://i.imgur.com/8Km9tLL.png">
+
+<div id="message">Medo ti je donio srce 🐻❤️</div>
+
+<button id="yes">DA 💕</button>
+<button id="no">NE 💔</button>
+
+<script>
+let step = 0;
+
+const states = [
+    {
+        img: "https://i.imgur.com/8Km9tLL.png",
+        text: "Jesi sigurna? Medo se baš potrudio 🐻❤️"
+    },
+    {
+        img: "https://i.imgur.com/WxJZ4kN.png",
+        text: "Zašto NE? Medo je malo tužan 😢"
+    },
+    {
+        img: "https://i.imgur.com/6XK9C1b.png",
+        text: "Medo sad već plače… 💔"
+    },
+    {
+        img: "https://i.imgur.com/0G7Y7XU.png",
+        text: "Ok… slomila si mu srce 😭🐻"
+    }
+];
+
+document.getElementById("no").onmouseover = function () {
+    const x = Math.random() * (window.innerWidth - 100);
+    const y = Math.random() * (window.innerHeight - 50);
+    this.style.left = x + "px";
+    this.style.top = y + "px";
+
+    if (step < states.length) {
+        document.getElementById("bear").src = states[step].img;
+        document.getElementById("message").innerText = states[step].text;
+        step++;
+    }
+};
+
+document.getElementById("yes").onclick = function () {
+    document.body.innerHTML = `
+        <h1>💖 MEDO JE SRETAN 💖</h1>
+        <img src="https://i.imgur.com/8Km9tLL.png" style="width:280px;">
+        <p style="font-size:25px;color:white;">
+            Znala sam da ćeš reći DA 🥰<br>
+            Sretan Dan Zaljubljenih ❤️
+        </p>
+    `;
+};
+</script>
+
+</body>
+</html>
